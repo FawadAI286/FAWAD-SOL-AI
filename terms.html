@@ -7,21 +7,21 @@
   <meta name="description" content="Terms and Conditions for FAWAD SOLUTIONS and FAWAD SOL AI.">
   <meta name="theme-color" content="#f7f7f5" id="theme-color-meta">
 
-  <link rel="icon" type="image/png" href="./favicon.png">
-  <link rel="apple-touch-icon" href="./favicon.png">
+  <!-- FAVICON: GitHub Pages project path -->
+  <link rel="icon" type="image/png" sizes="48x48" href="/FAWAD-SOL-AI/favicon.png?v=2">
+  <link rel="shortcut icon" href="/FAWAD-SOL-AI/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/FAWAD-SOL-AI/favicon.png">
 
   <title>Terms &amp; Conditions | FAWAD SOLUTIONS</title>
 
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem("fawad-sol-ai-theme-v2");
-        document.documentElement.setAttribute(
-          "data-theme",
-          savedTheme === "dark" ? "dark" : "light"
-        );
-      } catch (error) {
-        document.documentElement.setAttribute("data-theme", "light");
+        const saved = localStorage.getItem("fawad-sol-ai-theme");
+        document.documentElement.dataset.theme =
+          saved === "dark" ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -31,37 +31,29 @@
       color-scheme: light;
       --bg: #f7f7f5;
       --surface: #ffffff;
-      --surface-light: #efeee9;
+      --surface-alt: #efeee9;
       --gold: #9a7128;
-      --gold-light: #d9b66d;
       --text: #202027;
       --muted: #66656a;
-      --border: rgba(154, 113, 40, 0.24);
-      --header-bg: rgba(247, 247, 245, 0.94);
-      --shadow: 0 12px 35px rgba(35, 31, 22, 0.07);
+      --border: rgba(154, 113, 40, .24);
+      --header: rgba(247, 247, 245, .96);
+      --shadow: 0 12px 35px rgba(35, 31, 22, .07);
     }
 
     html[data-theme="dark"] {
       color-scheme: dark;
       --bg: #09090c;
       --surface: #111116;
-      --surface-light: #17171d;
+      --surface-alt: #17171d;
       --gold: #dfbd72;
-      --gold-light: #f4dda5;
       --text: #f4f1e9;
       --muted: #b5b1a8;
-      --border: rgba(223, 189, 114, 0.20);
-      --header-bg: rgba(9, 9, 12, 0.94);
-      --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      --border: rgba(223, 189, 114, .20);
+      --header: rgba(9, 9, 12, .96);
+      --shadow: 0 12px 35px rgba(0, 0, 0, .22);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -69,7 +61,7 @@
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.8;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background .25s ease, color .25s ease;
     }
 
     header {
@@ -79,9 +71,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding: 18px 7%;
-      background: var(--header-bg);
+      gap: 16px;
+      padding: 17px 7%;
+      background: var(--header);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -89,13 +81,13 @@
     .brand-wrap {
       display: flex;
       flex-direction: column;
-      line-height: 1.25;
       text-decoration: none;
+      line-height: 1.25;
     }
 
     .brand {
       color: var(--gold);
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: 2px;
     }
@@ -113,74 +105,68 @@
       gap: 12px;
     }
 
-    .home-link {
-      color: var(--gold);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 9px 17px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.2s ease;
-    }
-
-    .home-link:hover {
-      border-color: var(--gold);
-      background: var(--surface-light);
-    }
-
-    /* Circular theme button */
-
-    .theme-toggle {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      flex: 0 0 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--gold);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    /* FORCE PERFECT CIRCLE THEME BUTTON */
+    button.theme-toggle {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+      max-width: 44px !important;
+      max-height: 44px !important;
+      aspect-ratio: 1 / 1 !important;
+      flex: 0 0 44px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 50% !important;
+      outline-offset: 3px;
+      background: var(--surface) !important;
+      color: var(--gold) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       cursor: pointer;
-      transition: all 0.25s ease;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, .10);
+      transition: .25s ease;
     }
 
-    .theme-toggle:hover {
-      background: var(--surface);
-      border-color: var(--gold);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    button.theme-toggle:hover {
+      border-color: var(--gold) !important;
       transform: translateY(-2px);
     }
 
-    .theme-toggle:focus-visible {
-      outline: 3px solid var(--border);
-      outline-offset: 3px;
-    }
-
-    .theme-toggle svg {
+    button.theme-toggle svg {
+      display: block;
       width: 19px;
       height: 19px;
-      display: block;
+      flex: 0 0 19px;
     }
 
-    .theme-toggle .sun-icon {
-      display: none;
+    .sun-icon { display: none !important; }
+    html[data-theme="light"] .sun-icon { display: block !important; }
+    html[data-theme="light"] .moon-icon { display: none !important; }
+
+    .home-link {
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s ease;
     }
 
-    html[data-theme="light"] .theme-toggle .sun-icon {
-      display: block;
-    }
-
-    html[data-theme="light"] .theme-toggle .moon-icon {
-      display: none;
+    .home-link:hover {
+      background: var(--surface-alt);
+      border-color: var(--gold);
     }
 
     main {
       width: min(900px, 90%);
-      margin: 65px auto;
+      margin: 60px auto;
       padding: 38px 42px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -194,9 +180,8 @@
     }
 
     h1 {
-      font-size: clamp(30px, 5vw, 40px);
       margin-top: 0;
-      margin-bottom: 8px;
+      font-size: clamp(30px, 5vw, 40px);
     }
 
     h2 {
@@ -204,35 +189,25 @@
       font-size: 21px;
     }
 
-    p, li {
-      color: var(--muted);
-    }
-
-    a {
-      color: var(--gold);
-    }
+    p, li { color: var(--muted); }
+    a { color: var(--gold); }
 
     .updated {
-      font-size: 13px;
       color: var(--muted);
+      font-size: 13px;
     }
 
     .notice {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 18px;
       margin: 25px 0;
       color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
-    ul {
-      padding-left: 24px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
+    ul { padding-left: 24px; }
+    li { margin-bottom: 8px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -247,55 +222,33 @@
       text-decoration: none;
     }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
-
     @media (max-width: 600px) {
-      header {
-        padding: 15px 5%;
-        gap: 10px;
+      header { padding: 14px 5%; gap: 8px; }
+      .brand { font-size: 16px; letter-spacing: 1.2px; }
+      .parent { font-size: 8px; letter-spacing: 1.7px; }
+      .header-actions { gap: 8px; }
+      .home-link { padding: 8px 12px; font-size: 12px; }
+      button.theme-toggle {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        flex-basis: 40px !important;
       }
-
-      .brand {
-        font-size: 17px;
-        letter-spacing: 1.3px;
-      }
-
-      .parent {
-        font-size: 8px;
-        letter-spacing: 1.8px;
-      }
-
-      .header-actions {
-        gap: 7px;
-      }
-
-      .home-link {
-        padding: 8px 10px;
-        font-size: 12px;
-      }
-
       main {
         width: 92%;
-        margin: 32px auto;
+        margin: 30px auto;
         padding: 25px 20px;
       }
-
-      h2 {
-        font-size: 19px;
-      }
-
-      footer a {
-        display: inline-block;
-        margin: 6px 8px;
-      }
+      h2 { font-size: 19px; }
+      footer a { display: inline-block; margin: 6px 8px; }
     }
   </style>
 </head>
 
 <body>
-
 <header>
   <a class="brand-wrap" href="./index.html">
     <span class="brand">FAWAD SOL AI</span>
@@ -303,29 +256,20 @@
   </a>
 
   <div class="header-actions">
-    <button
-      class="theme-toggle"
-      id="theme-toggle"
-      type="button"
-      aria-label="Switch to dark mode"
-      title="Switch to dark mode"
-    >
+    <button class="theme-toggle" id="theme-toggle" type="button"
+      aria-label="Switch to dark mode" title="Switch to dark mode">
       <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round"
-        aria-hidden="true">
-        <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/>
       </svg>
-
       <svg class="sun-icon" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round"
-        aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"></path>
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/>
       </svg>
     </button>
-
     <a class="home-link" href="./index.html">Home</a>
   </div>
 </header>
@@ -452,9 +396,7 @@
   <h2>12. Contact</h2>
   <p>
     For questions about these Terms, contact:
-    <a href="mailto:fawadsolutions@gmail.com">
-      fawadsolutions@gmail.com
-    </a>
+    <a href="mailto:fawadsolutions@gmail.com">fawadsolutions@gmail.com</a>
   </p>
 </main>
 
@@ -469,52 +411,36 @@
     const root = document.documentElement;
     const toggle = document.getElementById("theme-toggle");
     const themeColor = document.getElementById("theme-color-meta");
-    const storageKey = "fawad-sol-ai-theme-v2";
+    const storageKey = "fawad-sol-ai-theme";
 
     function applyTheme(theme) {
-      const selectedTheme = theme === "dark" ? "dark" : "light";
-      root.setAttribute("data-theme", selectedTheme);
+      const selected = theme === "dark" ? "dark" : "light";
+      root.dataset.theme = selected;
 
       if (themeColor) {
-        themeColor.setAttribute(
-          "content",
-          selectedTheme === "light" ? "#f7f7f5" : "#09090c"
-        );
+        themeColor.content = selected === "light" ? "#f7f7f5" : "#09090c";
       }
 
-      if (toggle) {
-        const nextTheme = selectedTheme === "dark" ? "light" : "dark";
-        toggle.setAttribute("aria-label", "Switch to " + nextTheme + " mode");
-        toggle.setAttribute("title", "Switch to " + nextTheme + " mode");
-      }
+      const next = selected === "dark" ? "light" : "dark";
+      toggle.setAttribute("aria-label", "Switch to " + next + " mode");
+      toggle.title = "Switch to " + next + " mode";
     }
 
-    let savedTheme = "light";
-
+    let saved = "light";
     try {
-      savedTheme = localStorage.getItem(storageKey) || "light";
-    } catch (error) {
-      savedTheme = "light";
-    }
+      saved = localStorage.getItem(storageKey) || "light";
+    } catch (e) {}
 
-    applyTheme(savedTheme);
+    applyTheme(saved);
 
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        const nextTheme =
-          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-
-        applyTheme(nextTheme);
-
-        try {
-          localStorage.setItem(storageKey, nextTheme);
-        } catch (error) {
-          // Theme remains usable if browser storage is unavailable.
-        }
-      });
-    }
+    toggle.addEventListener("click", function () {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch (e) {}
+    });
   })();
 </script>
-
 </body>
 </html>
