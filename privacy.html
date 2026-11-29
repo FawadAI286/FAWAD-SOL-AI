@@ -1,77 +1,96 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Privacy Policy for FAWAD SOLUTIONS and FAWAD SOL AI.">
-  <meta name="theme-color" content="#09090c">
+  <meta name="theme-color" content="#f7f7f5" id="theme-color-meta">
 
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="apple-touch-icon" href="./favicon.png">
 
-  <!-- SYNC THEME WITH HOMEPAGE -->
+  <title>Privacy Policy | FAWAD SOLUTIONS</title>
+
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem("fawad-sol-ai-theme");
+        var savedTheme = localStorage.getItem("fawad-sol-ai-theme-v2");
         document.documentElement.setAttribute(
           "data-theme",
-          savedTheme === "light" ? "light" : "dark"
+          savedTheme === "dark" ? "dark" : "light"
         );
       } catch (error) {
-        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-theme", "light");
       }
     })();
   </script>
 
-  <title>Privacy Policy | FAWAD SOLUTIONS</title>
-
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #09090c;
-      --surface: #111116;
-      --gold: #dfbd72;
-      --text: #f4f1e9;
-      --muted: #b5b1a8;
-      --border: rgba(223,189,114,.2);
-    }
-
-    html[data-theme="light"] {
       color-scheme: light;
       --bg: #f7f7f5;
       --surface: #ffffff;
+      --surface-light: #efeee9;
       --gold: #9a7128;
+      --gold-light: #d9b66d;
       --text: #202027;
       --muted: #66656a;
-      --border: rgba(154,113,40,.24);
+      --border: rgba(154, 113, 40, 0.24);
+      --header-bg: rgba(247, 247, 245, 0.94);
+      --shadow: 0 12px 35px rgba(35, 31, 22, 0.07);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090c;
+      --surface: #111116;
+      --surface-light: #17171d;
+      --gold: #dfbd72;
+      --gold-light: #f4dda5;
+      --text: #f4f1e9;
+      --muted: #b5b1a8;
+      --border: rgba(223, 189, 114, 0.20);
+      --header-bg: rgba(9, 9, 12, 0.94);
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.8;
-      transition: background .2s ease, color .2s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+      padding: 18px 7%;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 22px 7%;
     }
 
-    .header-brand {
-      min-width: 0;
+    .brand-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      text-decoration: none;
     }
 
     .brand {
@@ -79,28 +98,66 @@
       font-size: 23px;
       font-weight: 800;
       letter-spacing: 2px;
-      text-decoration: none;
     }
 
     .parent {
-      display: block;
       color: var(--muted);
       font-size: 10px;
       letter-spacing: 3px;
+      margin-top: 5px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-link {
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .home-link:hover {
+      border-color: var(--gold);
+      background: var(--surface-light);
+    }
+
+    /* Circular theme button */
+
     .theme-toggle {
-      flex: 0 0 42px;
       width: 42px;
       height: 42px;
+      min-width: 42px;
+      flex: 0 0 42px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 50%;
       background: var(--surface);
       color: var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
       cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface);
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--border);
+      outline-offset: 3px;
     }
 
     .theme-toggle svg {
@@ -122,17 +179,24 @@
     }
 
     main {
-      max-width: 900px;
+      width: min(900px, 90%);
       margin: 65px auto;
-      padding: 0 24px;
+      padding: 38px 42px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
     }
 
     h1, h2 {
       color: var(--gold);
+      line-height: 1.3;
     }
 
     h1 {
-      font-size: 38px;
+      font-size: clamp(30px, 5vw, 40px);
+      margin-top: 0;
+      margin-bottom: 8px;
     }
 
     h2 {
@@ -148,12 +212,26 @@
       color: var(--gold);
     }
 
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .notice {
-      background: var(--surface);
+      background: var(--surface-light);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
       margin: 25px 0;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
     }
 
     footer {
@@ -169,46 +247,48 @@
       text-decoration: none;
     }
 
+    footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 600px) {
       header {
-        padding: 18px 5%;
+        padding: 15px 5%;
+        gap: 10px;
       }
 
       .brand {
-        font-size: 18px;
-        letter-spacing: 1.4px;
+        font-size: 17px;
+        letter-spacing: 1.3px;
       }
 
       .parent {
         font-size: 8px;
-        letter-spacing: 2px;
+        letter-spacing: 1.8px;
+      }
+
+      .header-actions {
+        gap: 7px;
+      }
+
+      .home-link {
+        padding: 8px 10px;
+        font-size: 12px;
       }
 
       main {
-        margin: 38px auto;
-        padding: 0 5%;
-      }
-
-      h1 {
-        font-size: clamp(29px, 8vw, 38px);
-        overflow-wrap: break-word;
+        width: 92%;
+        margin: 32px auto;
+        padding: 25px 20px;
       }
 
       h2 {
         font-size: 19px;
       }
 
-      .notice {
-        padding: 15px;
-      }
-
-      footer {
-        padding: 24px 5%;
-      }
-
       footer a {
         display: inline-block;
-        margin: 5px 8px;
+        margin: 6px 8px;
       }
     }
   </style>
@@ -217,36 +297,42 @@
 <body>
 
 <header>
-  <div class="header-brand">
-    <a class="brand" href="./index.html">FAWAD SOLUTIONS</a>
-    <span class="parent">FAWAD SOL AI PLATFORM</span>
+  <a class="brand-wrap" href="./index.html">
+    <span class="brand">FAWAD SOL AI</span>
+    <span class="parent">BY FAWAD SOLUTIONS</span>
+  </a>
+
+  <div class="header-actions">
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to dark mode"
+      title="Switch to dark mode"
+    >
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+      </svg>
+
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"></path>
+      </svg>
+    </button>
+
+    <a class="home-link" href="./index.html">Home</a>
   </div>
-
-  <button class="theme-toggle" id="theme-toggle" type="button"
-          aria-label="Switch to light mode" title="Switch theme">
-
-    <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round"
-         aria-hidden="true">
-      <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
-    </svg>
-
-    <svg class="sun-icon" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round"
-         aria-hidden="true">
-      <circle cx="12" cy="12" r="4"></circle>
-      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-    </svg>
-
-  </button>
 </header>
 
 <main>
-
   <h1>Privacy Policy</h1>
-  <p>Last updated: November 15, 2026</p>
+  <p class="updated">Last updated: November 15, 2026</p>
 
   <div class="notice">
     This Privacy Policy describes the information practices
@@ -255,7 +341,6 @@
   </div>
 
   <h2>1. About Us</h2>
-
   <p>
     FAWAD SOLUTIONS is developing AI-powered software,
     intelligent agents and automation products. FAWAD SOL AI
@@ -265,25 +350,21 @@
   <p>
     Website: <a href="./index.html">FAWAD SOL AI</a><br>
     Contact: <a href="mailto:fawadsolutions@gmail.com">
-      fawadsolutions@gmail.com
-    </a>
+    fawadsolutions@gmail.com</a>
   </p>
 
   <h2>2. Information We Collect</h2>
-
   <p>
     The current website does not provide user registration,
     account creation, paid subscriptions or an active AI-agent
     interface.
   </p>
-
   <p>
     If you contact us by email, we may receive your email address,
     message and any information you choose to include.
   </p>
 
   <h2>3. Website Hosting and Technical Information</h2>
-
   <p>
     This website is hosted through GitHub Pages. When you visit
     the website, GitHub and its infrastructure may process
@@ -291,7 +372,6 @@
     device information and request logs for security,
     reliability and service operation.
   </p>
-
   <p>
     GitHub's own privacy practices apply to information it
     processes. Please review the
@@ -302,11 +382,9 @@
   </p>
 
   <h2>4. How We Use Information</h2>
-
   <p>
     Information you voluntarily provide by email may be used to:
   </p>
-
   <ul>
     <li>Respond to your questions and enquiries.</li>
     <li>Communicate about our website and services.</li>
@@ -314,21 +392,18 @@
   </ul>
 
   <h2>5. Cookies and Third-Party Services</h2>
-
   <p>
     We do not intentionally use this website to collect personal
     information through advertising or user-tracking forms.
     However, hosting infrastructure or third-party services
     may use technical cookies or similar technologies.
   </p>
-
   <p>
     This website may link to third-party websites. Their privacy
     policies and practices are governed by those providers.
   </p>
 
   <h2>6. Data Sharing</h2>
-
   <p>
     We do not sell personal information submitted directly to us
     through email. Information may be processed by service
@@ -338,7 +413,6 @@
   </p>
 
   <h2>7. Data Security and Retention</h2>
-
   <p>
     We take reasonable measures to protect information we
     receive. Email communications may be retained for as long
@@ -347,7 +421,6 @@
   </p>
 
   <h2>8. Your Privacy Choices</h2>
-
   <p>
     You may choose what information to include when contacting
     us. You may also contact us to request information about
@@ -355,7 +428,6 @@
   </p>
 
   <h2>9. Future Platform Features</h2>
-
   <p>
     FAWAD SOL AI may introduce accounts, AI agents, subscriptions,
     integrations and additional services in the future. If these
@@ -365,7 +437,6 @@
   </p>
 
   <h2>10. Changes to This Policy</h2>
-
   <p>
     We may update this Privacy Policy as our website and services
     develop. The latest revision date will be displayed on this
@@ -373,14 +444,12 @@
   </p>
 
   <h2>11. Contact Us</h2>
-
   <p>
     For privacy-related questions, contact:
     <a href="mailto:fawadsolutions@gmail.com">
       fawadsolutions@gmail.com
     </a>
   </p>
-
 </main>
 
 <footer>
@@ -389,17 +458,15 @@
   <p>© 2026 FAWAD SOLUTIONS. All rights reserved.</p>
 </footer>
 
-<!-- DARK / LIGHT MODE -->
 <script>
   (function () {
-    var root = document.documentElement;
-    var toggle = document.getElementById("theme-toggle");
-    var themeColor = document.querySelector('meta[name="theme-color"]');
-    var storageKey = "fawad-sol-ai-theme";
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    const themeColor = document.getElementById("theme-color-meta");
+    const storageKey = "fawad-sol-ai-theme-v2";
 
     function applyTheme(theme) {
-      var selectedTheme = theme === "light" ? "light" : "dark";
-
+      const selectedTheme = theme === "dark" ? "dark" : "light";
       root.setAttribute("data-theme", selectedTheme);
 
       if (themeColor) {
@@ -410,25 +477,25 @@
       }
 
       if (toggle) {
-        var nextTheme = selectedTheme === "dark" ? "light" : "dark";
+        const nextTheme = selectedTheme === "dark" ? "light" : "dark";
         toggle.setAttribute("aria-label", "Switch to " + nextTheme + " mode");
         toggle.setAttribute("title", "Switch to " + nextTheme + " mode");
       }
     }
 
-    var savedTheme = "dark";
+    let savedTheme = "light";
 
     try {
-      savedTheme = localStorage.getItem(storageKey) || "dark";
+      savedTheme = localStorage.getItem(storageKey) || "light";
     } catch (error) {
-      savedTheme = root.getAttribute("data-theme") || "dark";
+      savedTheme = "light";
     }
 
     applyTheme(savedTheme);
 
     if (toggle) {
       toggle.addEventListener("click", function () {
-        var nextTheme =
+        const nextTheme =
           root.getAttribute("data-theme") === "dark" ? "light" : "dark";
 
         applyTheme(nextTheme);
@@ -436,7 +503,7 @@
         try {
           localStorage.setItem(storageKey, nextTheme);
         } catch (error) {
-          // Theme remains active for this page if storage is unavailable.
+          // Theme remains usable if browser storage is unavailable.
         }
       });
     }
