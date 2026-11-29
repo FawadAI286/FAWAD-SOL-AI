@@ -179,7 +179,7 @@
       flex-shrink: 0;
     }
 
-    /* WHITE CIRCULAR THEME BUTTON */
+    /* THEME TOGGLE */
 
     .theme-toggle {
       width: 42px;
@@ -189,24 +189,24 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #e5e5e5;
+      border: 1px solid var(--border);
       border-radius: 50%;
-      background: #ffffff;
-      color: #9a7128;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      background: var(--surface);
+      color: var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .theme-toggle:hover {
-      background: #ffffff;
-      border-color: #9a7128;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      background: var(--surface);
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
       transform: translateY(-2px);
     }
 
     .theme-toggle:focus-visible {
-      outline: 3px solid rgba(154, 113, 40, 0.35);
+      outline: 3px solid var(--border);
       outline-offset: 3px;
     }
 
@@ -1011,7 +1011,7 @@
       const root = document.documentElement;
       const toggle = document.getElementById("theme-toggle");
       const themeColor = document.getElementById("theme-color-meta");
-      const storageKey = "fawad-sol-ai-theme";
+      const storageKey = "fawad-sol-ai-theme-v2";
 
       function applyTheme(theme) {
         const selectedTheme = theme === "light" ? "light" : "dark";
