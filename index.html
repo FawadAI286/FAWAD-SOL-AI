@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="FAWAD SOL AI by FAWAD SOLUTIONS — An AI-powered platform for content creation and intelligent automation.">
-  <meta name="theme-color" content="#f7f7f5" id="theme-color-meta">
+  <meta name="theme-color" content="#09090c" id="theme-color-meta">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="apple-touch-icon" href="./favicon.png">
   <title>FAWAD SOL AI | Create. Automate. Grow.</title>
@@ -736,7 +736,7 @@
         </div>
 
         <div class="nav-actions">
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
             </svg>
@@ -1031,12 +1031,12 @@
         }
       }
 
-      let savedTheme = "light";
+      let savedTheme = "dark";
 
       try {
-        savedTheme = localStorage.getItem(storageKey) || "light";
+        savedTheme = localStorage.getItem(storageKey) || "dark";
       } catch (error) {
-        savedTheme = "light";
+        savedTheme = "dark";
       }
 
       applyTheme(savedTheme);
