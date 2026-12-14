@@ -1,0 +1,289 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fawad Sol AI - Media Picker</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #101114;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #1c1e24;
+            border: 1px solid #343741;
+            border-radius: 14px;
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #aeb2bd;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            padding: 35px 20px;
+            border: 2px dashed #656b7b;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #4388ef;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #preview {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        #preview img,
+        #preview video {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 10px;
+        }
+
+        #preview audio {
+            width: 100%;
+        }
+
+        #details, #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #292c35;
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            display: none;
+        }
+
+        .success {
+            color: #65e69a;
+        }
+
+        .error {
+            color: #ff7777;
+        }
+
+        .muted {
+            color: #aeb2bd;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Fawad Sol AI</h1>
+
+        <p class="subtitle">
+            Select, Preview and Upload Your Media
+        </p>
+
+        <section class="upload-area">
+            <h3>Choose Your Media</h3>
+
+            <p class="muted">
+                Supported formats: Images, Videos and Audio
+            </p>
+
+            <input
+                type="file"
+                id="mediaInput"
+                accept="image/*,video/*,audio/*"
+            />
+        </section>
+
+        <div id="preview"></div>
+        <div id="details"></div>
+
+        <button id="uploadButton" disabled>
+            Upload Media
+        </button>
+
+        <div id="status"></div>
+    </main>
+
+    <script>
+        const API_URL = "http://127.0.0.1:8000";
+
+        const mediaInput = document.getElementById("mediaInput");
+        const preview = document.getElementById("preview");
+        const details = document.getElementById("details");
+        const uploadButton = document.getElementById("uploadButton");
+        const statusBox = document.getElementById("status");
+
+        let selectedFile = null;
+        let previewUrl = null;
+
+        function showStatus(message, type) {
+            statusBox.style.display = "block";
+            statusBox.className = type;
+            statusBox.textContent = message;
+        }
+
+        mediaInput.addEventListener("change", () => {
+            selectedFile = mediaInput.files[0] || null;
+
+            preview.innerHTML = "";
+            details.innerHTML = "";
+            statusBox.style.display = "none";
+            uploadButton.disabled = !selectedFile;
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            if (!selectedFile) return;
+
+            const file = selectedFile;
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+            if (file.size === 0) {
+                selectedFile = null;
+                uploadButton.disabled = true;
+                showStatus("Selected file is empty.", "error");
+                return;
+            }
+
+            if (file.size > 500 * 1024 * 1024) {
+                selectedFile = null;
+                uploadButton.disabled = true;
+                showStatus("Maximum file size is 500 MB.", "error");
+                return;
+            }
+
+            details.innerHTML = `
+                <strong>File:</strong> ${escapeHTML(file.name)}<br>
+                <strong>Type:</strong> ${escapeHTML(file.type || "Unknown")}<br>
+                <strong>Size:</strong> ${sizeMB} MB
+            `;
+
+            previewUrl = URL.createObjectURL(file);
+
+            if (file.type.startsWith("image/")) {
+                const img = document.createElement("img");
+                img.src = previewUrl;
+                img.alt = "Selected image preview";
+                preview.appendChild(img);
+
+            } else if (file.type.startsWith("video/")) {
+                const video = document.createElement("video");
+                video.src = previewUrl;
+                video.controls = true;
+                preview.appendChild(video);
+
+            } else if (file.type.startsWith("audio/")) {
+                const audio = document.createElement("audio");
+                audio.src = previewUrl;
+                audio.controls = true;
+                preview.appendChild(audio);
+
+            } else {
+                showStatus("This browser cannot preview this media type.", "error");
+            }
+        });
+
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        uploadButton.addEventListener("click", async () => {
+            if (!selectedFile) return;
+
+            uploadButton.disabled = true;
+            uploadButton.textContent = "Uploading...";
+
+            const formData = new FormData();
+            formData.append("media", selectedFile);
+
+            try {
+                const response = await fetch(
+                    `${API_URL}/api/media/upload`,
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.detail || "Upload failed."
+                    );
+                }
+
+                showStatus(
+                    `Upload successful! File: ${result.media.original_name}`,
+                    "success"
+                );
+
+                details.innerHTML += `
+                    <hr>
+                    <strong>Server validation:</strong> ${result.media.valid}<br>
+                    <strong>Media type:</strong> ${result.media.media_type}<br>
+                    <strong>Saved name:</strong> ${escapeHTML(result.media.name)}
+                `;
+
+            } catch (error) {
+                showStatus(error.message, "error");
+
+            } finally {
+                uploadButton.disabled = !selectedFile;
+                uploadButton.textContent = "Upload Media";
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+﻿# Google OAuth credentials and tokens
+credentials/
+client_secret*.json
+youtube_token*.json
+youtube_analytics_token*.json
+
+# Environment secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venv314/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3

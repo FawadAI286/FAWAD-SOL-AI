@@ -1,0 +1,1689 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090c" id="theme-color-meta">
+  <title>Thumbnail Studio | FAWAD SOL AI</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-light: #efeee9;
+      --gold: #a77b32;
+      --gold-light: #e5c77f;
+      --gold-bright: #f3d995;
+      --text: #202027;
+      --muted: #66656a;
+      --border: rgba(167, 123, 50, .25);
+      --header-bg: rgba(247,247,245,.94);
+      --card-bg: rgba(255,255,255,.85);
+      --shadow: 0 15px 45px rgba(35,31,22,.07);
+      --success: #16865b;
+      --danger: #d94848;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090c;
+      --surface: #111116;
+      --surface-light: #19191f;
+      --gold: #e0bd70;
+      --gold-light: #f2d798;
+      --gold-bright: #fff0bd;
+      --text: #f4f1e9;
+      --muted: #a4a1a0;
+      --border: rgba(224,189,112,.28);
+      --header-bg: rgba(9,9,12,.94);
+      --card-bg: rgba(255,255,255,.025);
+      --shadow: 0 15px 45px rgba(0,0,0,.3);
+      --success: #42bd8c;
+      --danger: #ff7070;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: 82px;
+      padding: 12px 5%;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      width: min(1160px, 100%);
+      min-height: 58px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      white-space: nowrap;
+    }
+
+    .parent-brand {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-top: 7px;
+    }
+
+    /* THEME BUTTON */
+
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--gold);
+      transition: all .25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .theme-toggle .sun-icon {
+      display: none;
+    }
+
+    html[data-theme="light"] .theme-toggle .sun-icon {
+      display: block;
+    }
+
+    html[data-theme="light"] .theme-toggle .moon-icon {
+      display: none;
+    }
+
+    /* INTRO */
+
+    .main-content {
+      padding: 75px 0 90px;
+    }
+
+    .heading {
+      max-width: 750px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .heading h1 {
+      font-size: clamp(36px,5vw,53px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* STATUS */
+
+    .status {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .status.info {
+      display: block;
+      background: rgba(167,123,50,.10);
+      color: var(--text);
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(22,134,91,.12);
+      color: var(--success);
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(217,72,72,.12);
+      color: var(--danger);
+    }
+
+    /* LAYOUT */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 350px minmax(0,1fr);
+      gap: 23px;
+      align-items: start;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: border-color .25s, box-shadow .25s;
+    }
+
+    .panel:hover {
+      border-color: rgba(167,123,50,.4);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      font-size: 19px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 17px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+    }
+
+    /* FORM */
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    /* SEARCH DROPDOWNS */
+
+    .search-select {
+      position: relative;
+    }
+
+    .search-select input {
+      padding-right: 35px;
+    }
+  
+    .search-select::after {
+      content: "";
+      position: absolute;
+      right: 15px;
+      top: 19px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+
+    .search-options {
+      display: none;
+      position: absolute;
+      z-index: 50;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      max-height: 245px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      padding: 5px;
+    }
+
+    .search-options.open {
+      display: block;
+    }
+
+    .search-option {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .search-option:hover,
+    .search-option.active {
+      background: var(--surface-light);
+      color: var(--gold);
+    }
+
+    .search-empty {
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search-hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* BUTTONS */
+
+    .primary-button {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      background: linear-gradient(
+        120deg,
+        #9b702e,
+        #e5c77f,
+        #b48740,
+        #f0d99f
+      );
+      background-size: 200% 200%;
+      color: #17130b;
+      font-weight: 800;
+      transition: .3s;
+    }
+
+    .primary-button:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+    }
+
+    .small-button {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .small-button:hover {
+      border-color: var(--gold);
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* CONCEPTS AND IMAGES */
+
+    .concept-grid,
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap: 13px;
+    }
+
+    .concept-card,
+    .image-card {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-bg);
+    }
+
+    .concept-card.selected {
+      border: 2px solid var(--gold);
+      padding: 14px;
+    }
+
+    .custom-concept-panel {
+      margin-top: 22px;
+    }
+
+    .custom-concept-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: -8px 0 18px;
+    }
+
+    .custom-concept-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 14px;
+      align-items: end;
+    }
+
+    @media (max-width: 520px) {
+      .custom-concept-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .concept-card h3 {
+      font-size: 15px;
+      margin-bottom: 9px;
+    }
+
+    .concept-preview-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .concept-preview-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .concept-preview-placeholder {
+      min-height: 145px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: var(--surface-light);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .concept-meta {
+      margin: -5px 0 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .concept-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 13px;
+    }
+
+    .concept-card button {
+      width: 100%;
+    }
+
+    .preview-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: var(--surface-light);
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+
+    .image-placeholder,
+    .empty-state {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .image-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .image-actions button,
+    .image-actions a {
+      flex: 1;
+      min-width: 85px;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: center;
+      font-size: 12px;
+    }
+
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .project-info {
+      color: var(--muted);
+      font-size: 13px;
+      margin: -7px 0 20px;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: var(--gold);
+      letter-spacing: 1.5px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width:850px) {
+      .layout {
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      .main-content {
+        padding-top: 45px;
+      }
+    }
+
+    @media (max-width:480px) {
+      .topbar {
+        padding: 12px 4%;
+      }
+
+      .logo {
+        font-size: 17px;
+        letter-spacing: 1.2px;
+      }
+
+      .parent-brand {
+        font-size: 7px;
+        letter-spacing: 1.6px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .heading h1 {
+        font-size: 34px;
+      }
+
+      .heading p {
+        font-size: 14px;
+      }
+
+      .section-header {
+        align-items: flex-start;
+      }
+
+      .section-header h2 {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+
+      <a class="brand-lockup" href="#" aria-label="FAWAD SOL AI">
+        <span class="logo">FAWAD SOL AI</span>
+        <span class="parent-brand">BY FAWAD SOLUTIONS</span>
+      </a>
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+      >
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+        </svg>
+
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+      </button>
+
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <div class="heading">
+      <div class="eyebrow">FAWAD SOLUTIONS AI WORKSPACE</div>
+      <h1>Thumbnail <span class="gold">Studio.</span></h1>
+      <p>Create thumbnail concepts and generate images using your AI backend.</p>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div class="layout">
+
+      <aside class="panel">
+        <h2>Create Thumbnail Project</h2>
+
+        <form id="projectForm">
+
+          <div class="field">
+            <label for="topic">Video Topic *</label>
+            <textarea id="topic" required placeholder="Enter your video topic..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="platform">Platform</label>
+            <select id="platform">
+              <option value="YouTube">YouTube</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Facebook Reels">Facebook Reels</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="countrySearch">Country Search</label>
+            <div class="search-select" id="countrySelect">
+              <input id="countrySearch" type="text"
+                placeholder="Search country..." autocomplete="off"
+                role="combobox" aria-expanded="false"
+                aria-controls="countryOptions">
+              <input type="hidden" id="country" value="Pakistan">
+              <div class="search-options" id="countryOptions"></div>
+            </div>
+            <div class="search-hint" id="countryHint">Loading countries...</div>
+          </div>
+
+          <div class="field">
+            <label for="niche">Niche</label>
+            <input id="niche" value="General">
+          </div>
+
+          <div class="field">
+            <label for="audience">Target Audience</label>
+            <input id="audience" value="Beginners">
+          </div>
+
+          <div class="field">
+            <label for="aspectRatio">Aspect Ratio</label>
+            <select id="aspectRatio">
+              <option value="16:9">16:9 - Landscape (YouTube)</option>
+              <option value="9:16">9:16 - Vertical (Shorts / Reels)</option>
+              <option value="1:1">1:1 - Square (Social Feed)</option>
+              <option value="4:5">4:5 - Portrait Feed</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="customConcept">Your Own Thumbnail Concept / Additional Instructions (Optional)</label>
+            <textarea
+              id="customConcept"
+              placeholder="Describe your own thumbnail idea in any language. Example: Mujhe burger shop ka premium thumbnail chahiye. Burger center mein ho aur thumbnail text English mein ho."
+            ></textarea>
+            <div class="search-hint">
+              AI will interpret your instructions in the language you write.
+              Understanding quality can vary by language and dialect.
+            </div>
+          </div>
+
+          <button class="primary-button" id="createProjectButton" type="submit">
+            Create Project
+          </button>
+
+        </form>
+      </aside>
+
+      <section>
+
+        <div class="panel section">
+          <div class="section-header">
+            <h2>Current Project</h2>
+            <button class="small-button" id="generateConceptsButton" disabled>
+              Generate Concepts
+            </button>
+          </div>
+
+          <p id="projectInfo" class="project-info">No project created yet.</p>
+
+          <div class="field">
+            <label for="conceptCount">Number of Concepts</label>
+            <select id="conceptCount">
+              <option value="3">3 Concepts</option>
+              <option value="1">1 Concept</option>
+              <option value="2">2 Concepts</option>
+              <option value="4">4 Concepts</option>
+              <option value="5">5 Concepts</option>
+            </select>
+          </div>
+
+          <div id="concepts" class="concept-grid">
+            <div class="empty-state">Create a project to begin generating thumbnail concepts.</div>
+          </div>
+        </div>
+
+        <div class="panel section custom-concept-panel">
+          <div class="section-header">
+            <h2>Create Your Own Concept</h2>
+          </div>
+
+          <p class="custom-concept-description">
+            Apna thumbnail idea likhein. AI aapke prompt ke mutabiq 1 se 5 custom concepts generate karega.
+          </p>
+
+          <div class="custom-concept-controls">
+            <div class="field">
+              <label for="customConceptPrompt">Your Custom Thumbnail Idea</label>
+              <textarea
+                id="customConceptPrompt"
+                maxlength="2000"
+                placeholder="Example: A premium pharmacy thumbnail with a pharmacist, medicine shelves, clean lighting and a professional composition..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="customConceptCount">Number of Custom Concepts</label>
+              <select id="customConceptCount">
+                <option value="1">1 Concept</option>
+                <option value="2">2 Concepts</option>
+                <option value="3" selected>3 Concepts</option>
+                <option value="4">4 Concepts</option>
+                <option value="5">5 Concepts</option>
+              </select>
+            </div>
+          </div>
+
+          <button
+            class="primary-button"
+            id="generateCustomConceptsButton"
+            type="button"
+            disabled
+          >
+            Generate My Concepts
+          </button>
+
+          <div id="customConcepts" class="concept-grid" style="margin-top: 18px;">
+            <div class="empty-state">
+              Your custom concepts will appear here.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="section-header">
+            <h2>Generated Thumbnail</h2>
+            <button class="small-button" id="generateImageButton" disabled>
+              Generate Image
+            </button>
+          </div>
+
+          <p class="muted" id="selectedConceptInfo">
+            Select a concept before generating an image.
+          </p>
+
+          <div id="latestImage">
+            <div class="empty-state">Your generated thumbnail will appear here.</div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="section-header">
+            <h2>Image History</h2>
+            <button class="small-button" id="refreshHistoryButton" disabled>
+              Refresh
+            </button>
+          </div>
+
+          <div id="imageHistory" class="image-grid">
+            <div class="empty-state">No generated images to display.</div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>FAWAD SOL AI</strong>
+      <span>&copy; 2026 FAWAD SOLUTIONS. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = "http://127.0.0.1:8000";
+
+    let currentProjectId = null;
+    let selectedConceptId = null;
+
+    let countryData = [];
+
+    const statusBox = document.getElementById("status");
+
+    function showStatus(message, type = "info") {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`;
+    }
+
+    function clearStatus() {
+      statusBox.textContent = "";
+      statusBox.className = "status";
+    }
+
+    function setBusy(button, busy, busyText = "Please wait...") {
+      if (busy) {
+        button.dataset.originalText = button.textContent;
+        button.textContent = busyText;
+        button.disabled = true;
+      } else {
+        button.textContent = button.dataset.originalText || button.textContent;
+        button.disabled = false;
+      }
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`${API_URL}${path}`, {
+        ...options,
+        headers: {
+          ...(options.body ? {"Content-Type": "application/json"} : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      const contentType = response.headers.get("content-type") || "";
+      let data;
+
+      if (contentType.includes("application/json")) {
+        data = await response.json();
+      } else {
+        data = await response.text();
+      }
+
+      if (!response.ok) {
+        const detail = data && typeof data === "object"
+          ? data.detail || data.message
+          : data;
+        throw new Error(detail || `Request failed (${response.status})`);
+      }
+
+      return data;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function getProjectId(data) {
+      return data?.project?.project_id ||
+        data?.project?.id ||
+        data?.project_id ||
+        data?.id ||
+        null;
+    }
+
+    function getConcepts(data) {
+      if (Array.isArray(data)) return data;
+      return data?.concepts || data?.result?.concepts ||
+        data?.data?.concepts || [];
+    }
+
+    function getImages(data) {
+      if (Array.isArray(data)) return data;
+      return data?.images || data?.result?.images ||
+        data?.data?.images || [];
+    }
+
+    function updateProjectControls(enabled) {
+      document.getElementById("generateConceptsButton").disabled = !enabled;
+      document.getElementById("generateCustomConceptsButton").disabled = !enabled;
+      document.getElementById("refreshHistoryButton").disabled = !enabled;
+    }
+
+    // SHARED WEBSITE THEME
+    (function initializeTheme() {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const themeColor = document.getElementById("theme-color-meta");
+      const storageKey = "fawad-sol-ai-theme-v3";
+
+      function applyTheme(theme) {
+        const selectedTheme = theme === "dark" ? "dark" : "light";
+        root.setAttribute("data-theme", selectedTheme);
+
+        themeColor.setAttribute(
+          "content",
+          selectedTheme === "light" ? "#f7f7f5" : "#09090c"
+        );
+
+        const nextTheme = selectedTheme === "dark" ? "light" : "dark";
+        toggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+        toggle.setAttribute("title", `Switch to ${nextTheme} mode`);
+      }
+
+      let savedTheme = "light";
+
+      try {
+        savedTheme = localStorage.getItem(storageKey) || "light";
+      } catch (error) {}
+
+      applyTheme(savedTheme);
+
+      toggle.addEventListener("click", () => {
+        const nextTheme =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+
+        applyTheme(nextTheme);
+
+        try {
+          localStorage.setItem(storageKey, nextTheme);
+        } catch (error) {
+          console.warn("Could not save theme preference.");
+        }
+      });
+
+      window.addEventListener("storage", event => {
+        if (event.key === storageKey && event.newValue) {
+          applyTheme(event.newValue);
+        }
+      });
+    })();
+
+    // SEARCHABLE DROPDOWNS
+    function setupSearchDropdown(config) {
+      const searchInput = document.getElementById(config.inputId);
+      const hiddenInput = document.getElementById(config.hiddenId);
+      const optionsBox = document.getElementById(config.optionsId);
+      const hint = document.getElementById(config.hintId);
+
+      let items = [];
+      let selectedName = "";
+
+      function closeOptions() {
+        optionsBox.classList.remove("open");
+        searchInput.setAttribute("aria-expanded", "false");
+      }
+
+      function renderOptions(query = "") {
+        const normalized = query.trim().toLocaleLowerCase();
+
+        const filtered = items.filter(item =>
+          item.name.toLocaleLowerCase().includes(normalized)
+        );
+
+        const visible = filtered.slice(0, 100);
+
+        if (!visible.length) {
+          optionsBox.innerHTML =
+            '<div class="search-empty">No matching results found.</div>';
+        } else {
+          optionsBox.innerHTML = visible.map(item => `
+            <button type="button"
+              class="search-option ${item.name === selectedName ? "active" : ""}"
+              data-value="${escapeHtml(item.name)}">
+              ${escapeHtml(item.name)}
+            </button>
+          `).join("");
+        }
+
+        if (filtered.length > 100) {
+          optionsBox.insertAdjacentHTML(
+            "beforeend",
+            '<div class="search-empty">Showing first 100 results. Type more to narrow your search.</div>'
+          );
+        }
+
+        optionsBox.classList.add("open");
+        searchInput.setAttribute("aria-expanded", "true");
+      }
+
+      function selectItem(name) {
+        selectedName = name;
+        searchInput.value = name;
+        hiddenInput.value = name;
+        closeOptions();
+      }
+
+      searchInput.addEventListener("focus", () => {
+        renderOptions(
+          searchInput.value === selectedName ? "" : searchInput.value
+        );
+      });
+
+      searchInput.addEventListener("input", () => {
+        if (searchInput.value !== selectedName) {
+          hiddenInput.value = "";
+        }
+        renderOptions(searchInput.value);
+      });
+
+      optionsBox.addEventListener("click", event => {
+        const option = event.target.closest(".search-option");
+        if (!option) return;
+        selectItem(option.dataset.value);
+      });
+
+      document.addEventListener("click", event => {
+        if (!event.target.closest(`#${config.containerId}`)) {
+          closeOptions();
+        }
+      });
+
+      function setItems(newItems, preferredName) {
+        items = newItems;
+
+        const preferred = items.find(item =>
+          item.name.toLocaleLowerCase() === preferredName.toLocaleLowerCase()
+        );
+
+        if (preferred) {
+          selectItem(preferred.name);
+        } else if (items.length) {
+          selectItem(items[0].name);
+        }
+
+        hint.textContent = `${items.length.toLocaleString()} available options`;
+      }
+
+      function setError(message) {
+        hint.textContent = message;
+      }
+
+      return {setItems, setError};
+    }
+
+    const countryDropdown = setupSearchDropdown({
+      containerId: "countrySelect",
+      inputId: "countrySearch",
+      hiddenId: "country",
+      optionsId: "countryOptions",
+      hintId: "countryHint"
+    });
+// LOAD GLOBAL OPTIONS
+    async function loadGlobalOptions() {
+      try {
+        const data = await apiRequest("/api/options");
+
+        if (!Array.isArray(data.countries)) {
+          throw new Error("Invalid countries response.");
+        }
+
+        countryData = data.countries
+          .filter(item => item && item.name)
+          .map(item => ({name: item.name, code: item.code || ""}))
+          .sort((a,b) => a.name.localeCompare(b.name));
+countryDropdown.setItems(countryData, "Pakistan");
+console.info("Countries loaded:", countryData.length);
+
+      } catch (error) {
+        countryDropdown.setError("Could not load countries.");
+        showStatus(`Options loading failed: ${error.message}`, "error");
+        console.error("Global options error:", error);
+      }
+    }
+
+    // CREATE PROJECT
+    document.getElementById("projectForm")
+      .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const button = document.getElementById("createProjectButton");
+        const country = document.getElementById("country").value;
+        const language = "English";
+
+        if (!country) {
+          showStatus("Please search and select a country.", "error");
+          document.getElementById("countrySearch").focus();
+          return;
+        }
+setBusy(button, true, "Creating Project...");
+        clearStatus();
+
+        try {
+          const body = {
+            topic: document.getElementById("topic").value.trim(),
+            platform: document.getElementById("platform").value,
+            country,
+            language,
+            niche: document.getElementById("niche").value.trim(),
+            audience: document.getElementById("audience").value.trim(),
+            aspect_ratio: document.getElementById("aspectRatio").value,
+            custom_concept: document.getElementById("customConcept").value.trim(),
+            thumbnail_text_language: "English"
+          };
+
+          const data = await apiRequest("/api/thumbnails/projects", {
+            method: "POST",
+            body: JSON.stringify(body)
+          });
+
+          currentProjectId = getProjectId(data);
+
+          if (!currentProjectId) {
+            throw new Error("Project response did not contain a project ID.");
+          }
+
+          selectedConceptId = null;
+
+          document.getElementById("projectInfo").textContent =
+            `Project ID: ${currentProjectId} | ${country} | ${language}`;
+
+          document.getElementById("concepts").innerHTML =
+            '<div class="empty-state">Project created. Generate concepts to continue.</div>';
+
+          document.getElementById("customConcepts").innerHTML =
+            '<div class="empty-state">Enter your idea to generate custom concepts.</div>';
+
+          document.getElementById("latestImage").innerHTML =
+            '<div class="empty-state">No image generated yet.</div>';
+
+          document.getElementById("selectedConceptInfo").textContent =
+            "Select a concept before generating an image.";
+
+          document.getElementById("generateImageButton").disabled = true;
+
+          updateProjectControls(true);
+          await loadImageHistory();
+
+          showStatus("Thumbnail project created successfully.", "success");
+
+        } catch (error) {
+          showStatus(error.message, "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+    // GENERATE CONCEPTS
+    document.getElementById("generateConceptsButton")
+      .addEventListener("click", async () => {
+        if (!currentProjectId) return;
+
+        const button = document.getElementById("generateConceptsButton");
+        setBusy(button, true, "Generating Concepts & Preview Images...");
+        clearStatus();
+
+        try {
+          const count = Number(
+            document.getElementById("conceptCount").value
+          );
+
+          const data = await apiRequest(
+            `/api/thumbnails/projects/${encodeURIComponent(currentProjectId)}/concepts`,
+            {
+              method: "POST",
+              body: JSON.stringify({count})
+            }
+          );
+
+          const concepts = getConcepts(data);
+          renderConcepts(concepts, "concepts");
+
+          if (!concepts.length) {
+            showStatus("No concepts found in the backend response.", "error");
+          } else {
+            showStatus(
+              `${concepts.length} concept(s) returned. Preview images are shown where available.`,
+              "success"
+            );
+          }
+
+        } catch (error) {
+          showStatus(error.message, "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+    // GENERATE CUSTOM CONCEPTS FROM THE USER'S OWN IDEA
+    document.getElementById("generateCustomConceptsButton")
+      .addEventListener("click", async () => {
+        if (!currentProjectId) return;
+
+        const prompt = document.getElementById("customConceptPrompt").value.trim();
+        const count = Number(
+          document.getElementById("customConceptCount").value
+        );
+
+        if (!prompt) {
+          showStatus("Please enter your own thumbnail idea first.", "error");
+          document.getElementById("customConceptPrompt").focus();
+          return;
+        }
+
+        if (prompt.length > 2000) {
+          showStatus("Your custom idea cannot exceed 2000 characters.", "error");
+          return;
+        }
+
+        const button = document.getElementById("generateCustomConceptsButton");
+        setBusy(button, true, "Generating Your Concepts & Previews...");
+        clearStatus();
+
+        try {
+          const data = await apiRequest(
+            `/api/thumbnails/projects/${encodeURIComponent(currentProjectId)}/custom-concepts`,
+            {
+              method: "POST",
+              body: JSON.stringify({prompt, count})
+            }
+          );
+
+          const concepts = getConcepts(data);
+          renderConcepts(concepts, "customConcepts");
+
+          if (!concepts.length) {
+            showStatus("No custom concepts were returned by the backend.", "error");
+          } else {
+            showStatus(
+              `${concepts.length} custom concept(s) generated. Select any preview to use it as your final thumbnail.`,
+              "success"
+            );
+          }
+        } catch (error) {
+          showStatus(error.message, "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+    // RENDER CONCEPTS WITH AUTOMATIC PREVIEW IMAGES
+    function getConceptPreviewUrl(concept) {
+      const suppliedUrl = concept.preview_url || concept.preview_image_url;
+
+      if (typeof suppliedUrl === "string" && suppliedUrl.trim()) {
+        return suppliedUrl.startsWith("http")
+          ? suppliedUrl
+          : `${API_URL}${suppliedUrl.startsWith("/") ? "" : "/"}${suppliedUrl}`;
+      }
+
+      const projectId = encodeURIComponent(currentProjectId || "");
+      const conceptId = encodeURIComponent(
+        concept.concept_id || concept.id || ""
+      );
+
+      if (!projectId || !conceptId) return "";
+      return `${API_URL}/api/thumbnails/projects/${projectId}/concepts/${conceptId}/preview`;
+    }
+
+    function renderConcepts(concepts, containerId = "concepts") {
+      const container = document.getElementById(containerId);
+
+      if (!Array.isArray(concepts) || !concepts.length) {
+        container.innerHTML =
+          '<div class="empty-state">No concepts available.</div>';
+        return;
+      }
+
+      container.innerHTML = concepts.map((concept, index) => {
+        const id = concept.concept_id || concept.id || "";
+        const title = concept.title || concept.name || `Concept ${index + 1}`;
+
+        const description = concept.visual_concept ||
+          concept.description ||
+          concept.concept ||
+          concept.prompt ||
+          "No visual description was returned.";
+
+        const thumbnailText = concept.thumbnail_text || "";
+        const colorScheme = concept.color_scheme || "";
+        const composition = concept.composition || "";
+        const previewUrl = getConceptPreviewUrl(concept);
+        const isSelected = Boolean(id && id === selectedConceptId);
+
+        const metadata = [
+          thumbnailText ? `Thumbnail text: ${thumbnailText}` : "",
+          colorScheme ? `Colors: ${colorScheme}` : "",
+          composition ? `Composition: ${composition}` : ""
+        ].filter(Boolean).join(" â€¢ ");
+
+        const previewMarkup = previewUrl
+          ? `
+            <div class="concept-preview-wrap">
+              <img
+                class="concept-preview-image"
+                src="${escapeHtml(previewUrl)}"
+                alt="${escapeHtml(`${title} concept preview`)}"
+                loading="lazy"
+                data-concept-preview
+              >
+            </div>
+          `
+          : `
+            <div class="concept-preview-placeholder">
+              Preview image is not available for this concept.
+            </div>
+          `;
+
+        return `
+          <article class="concept-card ${isSelected ? "selected" : ""}">
+            ${previewMarkup}
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(description)}</p>
+            ${metadata ? `<div class="concept-meta">${escapeHtml(metadata)}</div>` : ""}
+            <button class="small-button select-concept"
+              type="button"
+              data-concept-id="${escapeHtml(id)}"
+              ${id ? "" : "disabled"}>
+              ${isSelected ? "Selected" : "Select Concept"}
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-concept-preview]").forEach(img => {
+        img.addEventListener("error", () => {
+          const fallback = document.createElement("div");
+          fallback.className = "concept-preview-placeholder";
+          fallback.textContent =
+            "Preview image could not be loaded. Check that concept previews were generated and the backend preview route is active.";
+          img.closest(".concept-preview-wrap").replaceWith(fallback);
+        }, {once: true});
+      });
+
+      container.querySelectorAll(".select-concept").forEach(button => {
+        button.addEventListener("click", async () => {
+          const id = button.dataset.conceptId;
+          if (!id) return;
+
+          try {
+            await apiRequest(
+              `/api/thumbnails/projects/${encodeURIComponent(currentProjectId)}/select`,
+              {
+                method: "POST",
+                body: JSON.stringify({concept_id: id})
+              }
+            );
+
+            selectedConceptId = id;
+
+            // Keep one selected concept globally across general and custom groups.
+            document.querySelectorAll(".concept-card").forEach(card => {
+              card.classList.remove("selected");
+              const cardButton = card.querySelector(".select-concept");
+              if (cardButton) cardButton.textContent = "Select Concept";
+            });
+
+            const selectedCard = button.closest(".concept-card");
+            selectedCard.classList.add("selected");
+            button.textContent = "Selected";
+
+            document.getElementById("selectedConceptInfo").textContent =
+              `Selected Concept: ${selectedCard.querySelector("h3").textContent}`;
+
+            document.getElementById("generateImageButton").disabled = false;
+            showStatus(
+              "Concept selected. Generate Thumbnail will use this exact preview image.",
+              "success"
+            );
+          } catch (error) {
+            showStatus(`Could not select concept: ${error.message}`, "error");
+          }
+        });
+      });
+    }
+
+    // GENERATE IMAGE
+    document.getElementById("generateImageButton")
+      .addEventListener("click", async () => {
+        if (!currentProjectId || !selectedConceptId) return;
+
+        const button = document.getElementById("generateImageButton");
+        setBusy(button, true, "Generating Image...");
+        clearStatus();
+
+        try {
+          const data = await apiRequest(
+            `/api/thumbnails/projects/${encodeURIComponent(currentProjectId)}/generate-image`,
+            {
+              method: "POST",
+              body: JSON.stringify({concept_id: selectedConceptId})
+            }
+          );
+
+          const image = data.image || data.result?.image || data;
+
+          if (!image.image_id) {
+            throw new Error("Image response did not contain an image ID.");
+          }
+
+          renderLatestImage(image);
+          await loadImageHistory();
+
+          showStatus("Thumbnail image generated successfully.", "success");
+
+        } catch (error) {
+          showStatus(error.message, "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+    // IMAGE PREVIEW
+    function getPreviewUrl(image) {
+      const path = image.preview_url ||
+        `/api/thumbnails/images/${encodeURIComponent(image.image_id)}/preview`;
+
+      return path.startsWith("http") ? path : `${API_URL}${path}`;
+    }
+
+    // DOWNLOAD IMAGE: fetch as a Blob so cross-port downloads work reliably.
+    async function downloadThumbnailImage(imageId) {
+      if (!imageId) {
+        throw new Error("Image ID is missing.");
+      }
+
+      const response = await fetch(getPreviewUrl({image_id: imageId}));
+
+      if (!response.ok) {
+        throw new Error(`Image download failed (HTTP ${response.status}).`);
+      }
+
+      const blob = await response.blob();
+
+      if (!blob.size) {
+        throw new Error("The downloaded image file is empty.");
+      }
+
+      const contentType = blob.type || response.headers.get("content-type") || "";
+      let extension = "png";
+
+      if (contentType.includes("jpeg") || contentType.includes("jpg")) {
+        extension = "jpg";
+      } else if (contentType.includes("webp")) {
+        extension = "webp";
+      }
+
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = `fawad-sol-ai-thumbnail-${imageId}.${extension}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    }
+
+    function renderLatestImage(image) {
+      const container = document.getElementById("latestImage");
+      const previewUrl = getPreviewUrl(image);
+      const imageId = image.image_id;
+
+      container.innerHTML = `
+        <article class="image-card">
+          <img class="preview-image"
+            src="${escapeHtml(previewUrl)}"
+            alt="Generated thumbnail preview">
+
+          <p class="muted">Image ID: ${escapeHtml(imageId)}</p>
+
+          <p class="muted">
+            Status: ${escapeHtml(
+              image.generation_status === "GENERATED"
+                ? "Generated"
+                : (image.generation_status || "Image saved")
+            )}
+          </p>
+
+          <div class="image-actions">
+            <a href="${escapeHtml(previewUrl)}"
+              target="_blank" rel="noopener">Open Preview</a>
+            <button type="button" data-download-image="${escapeHtml(imageId)}">
+              Download
+            </button>
+          </div>
+        </article>
+      `;
+
+      const img = container.querySelector("img");
+
+      img.addEventListener("error", () => {
+        img.replaceWith(Object.assign(document.createElement("div"), {
+          className: "image-placeholder",
+          textContent: "Preview could not be loaded. Check the backend preview endpoint."
+        }));
+      });
+
+    }
+
+    // IMAGE HISTORY
+    document.getElementById("refreshHistoryButton")
+      .addEventListener("click", loadImageHistory);
+
+    async function loadImageHistory() {
+      if (!currentProjectId) return;
+
+      const container = document.getElementById("imageHistory");
+
+      try {
+        const data = await apiRequest(
+          `/api/thumbnails/projects/${encodeURIComponent(currentProjectId)}/images`
+        );
+
+        const images = getImages(data);
+
+        if (!images.length) {
+          container.innerHTML =
+            '<div class="empty-state">No generated images yet.</div>';
+          return;
+        }
+
+        container.innerHTML = images.map(image => {
+          const previewUrl = getPreviewUrl(image);
+
+          return `
+            <article class="image-card">
+              <img class="preview-image"
+                src="${escapeHtml(previewUrl)}"
+                alt="Thumbnail image"
+                loading="lazy">
+
+              <p class="muted">
+                ${escapeHtml(
+                  image.generation_status === "GENERATED"
+                    ? "Generated"
+                    : (image.generation_status || "Image saved")
+                )}
+              </p>
+
+              <div class="image-actions">
+                <a href="${escapeHtml(previewUrl)}"
+                  target="_blank" rel="noopener">Preview</a>
+                <button type="button" data-download-image="${escapeHtml(image.image_id)}">
+                  Download
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+      } catch (error) {
+        container.innerHTML =
+          '<div class="empty-state">Could not load image history.</div>';
+        console.error("Image history error:", error);
+      }
+    }
+
+    // Handle Download buttons in both Generated Thumbnail and Image History.
+    document.addEventListener("click", async event => {
+      const button = event.target.closest("[data-download-image]");
+      if (!button) return;
+
+      const imageId = button.dataset.downloadImage;
+      setBusy(button, true, "Downloading...");
+
+      try {
+        await downloadThumbnailImage(imageId);
+        showStatus("Thumbnail download started. Check your Downloads folder.", "success");
+      } catch (error) {
+        showStatus(error.message, "error");
+      } finally {
+        setBusy(button, false);
+      }
+    });
+
+    // LOAD COUNTRIES
+    loadGlobalOptions();
+
+  </script>
+
+</body>
+</html>
+
+
